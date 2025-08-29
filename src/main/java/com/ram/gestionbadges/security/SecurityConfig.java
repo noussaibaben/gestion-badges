@@ -3,21 +3,26 @@ package com.ram.gestionbadges.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+                .csrf(csrf -> csrf.disable())
+                .cors(cors -> {})
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/**").permitAll() // autoriser les requêtes vers /api/**
-                        .anyRequest().authenticated()           // authentification requise pour les autres
-                )
-                .csrf(csrf -> csrf.disable())               // CSRF désactivé
-                .httpBasic(Customizer.withDefaults());      // Authentification HTTP Basic
+                        .requestMatchers("/**").permitAll()  // Permet toutes les routes
+                );
 
         return http.build();
     }

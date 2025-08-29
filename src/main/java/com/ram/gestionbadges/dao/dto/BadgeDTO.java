@@ -1,16 +1,19 @@
 package com.ram.gestionbadges.dao.dto;
 
-import lombok.Getter;
-import lombok.Setter;
+import com.ram.gestionbadges.dao.entities.Badge;
 
-import java.time.LocalDate;
-
-@Getter
-@Setter
 public class BadgeDTO {
-    private String badgeNumber;
-    private String type;
-    private LocalDate issuedDate;
-    private LocalDate expiryDate;
-    private Long airportId;
+    private Long id;
+    private String name;
+    private String companyName;
+
+    public BadgeDTO(Badge badge) {
+        this.id = badge.getId();
+        this.name = badge.getNom();
+        this.companyName = badge.getCompany() != null ? badge.getCompany().getNom() : null;
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getCompanyName() { return companyName; }
 }

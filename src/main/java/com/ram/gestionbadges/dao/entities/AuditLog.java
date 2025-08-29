@@ -2,18 +2,20 @@ package com.ram.gestionbadges.dao.entities;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
-public class BadgesAirport {
+public class AuditLog {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    private Badge badge;
+    private String action;
+    private LocalDateTime date;
 
     @ManyToOne
-    private Airport airport;
+    private User user;
 
-    private String accessLevel;
+    // Getters / Setters
 }
